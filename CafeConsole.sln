@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Domain", "src\Cafe.Dom
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Infrastructure", "src\Cafe.Infrastructure\Cafe.Infrastructure.csproj", "{30C19314-461E-40B3-8058-0E58EE2F2EF6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Cli", "src\Cafe.Cli\Cafe.Cli.csproj", "{796ACF04-E610-405E-8B35-E61095FE5370}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Ui", "src\Cafe.Cli\Cafe.Ui.csproj", "{796ACF04-E610-405E-8B35-E61095FE5370}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
