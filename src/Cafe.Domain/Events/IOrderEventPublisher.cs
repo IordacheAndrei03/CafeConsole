@@ -8,6 +8,10 @@ namespace Cafe.Domain.Events
 {
     public interface IOrderEventPublisher
     {
-        void Publish(OrderPlaced evt);
+        public void Publish(OrderPlaced evt);
+
+        public void Subscribe(IOrderEventSubscriber subscriber);
+
+        public void Unsubscribe(IOrderEventSubscriber subscriber);
     }
 }

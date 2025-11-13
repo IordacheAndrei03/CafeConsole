@@ -20,7 +20,7 @@ namespace Cafe.Application.Services
             _publisher = publisher;
         }
 
-        public string FinalizeOrder(IBeverage beverage, IPricingStrategy pricing)
+        public void FinalizeOrder(IBeverage beverage, IPricingStrategy pricing)
         {
             if (beverage == null) throw new ArgumentNullException(nameof(beverage));
             if (pricing == null) throw new ArgumentNullException(nameof(pricing));
@@ -54,7 +54,7 @@ namespace Cafe.Application.Services
                 discountText +
                 $"Total: ${total}\n";
 
-            return text;
+            Console.WriteLine(text);
         }
     }
 }

@@ -8,6 +8,6 @@ namespace Cafe.Domain.Events
 {
     public interface IOrderEventSubscriber
     {
-        void On(OrderPlaced evt);
+        public void On(OrderPlaced evt);
     }
 }

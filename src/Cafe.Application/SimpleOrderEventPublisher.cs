@@ -31,5 +31,10 @@ namespace Cafe.Application
                 _subscribers.Add(subscriber);
             }
         }
+
+        public void Unsubscribe(IOrderEventSubscriber subscriber)
+        {
+            _subscribers.Remove(subscriber);
+        }
     }
 }

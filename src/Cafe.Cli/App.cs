@@ -41,9 +41,7 @@ namespace Cafe.Ui
 
                 var pricing = ChoosePricingMenu.ChoosePricing();
 
-                var receipt = orderService.FinalizeOrder(beverage, pricing);
-                Console.WriteLine();
-                Console.WriteLine(receipt);
+                orderService.FinalizeOrder(beverage, pricing);
 
                 Console.WriteLine("Again? 1) New order  0) Exit");
                 var again = Console.ReadLine();
