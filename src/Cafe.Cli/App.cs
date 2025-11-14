@@ -1,6 +1,9 @@
 ﻿using Cafe.Application;
+using Cafe.Application.Dtos;
 using Cafe.Application.Factories;
+using Cafe.Application.Interfaces;
 using Cafe.Application.Services;
+using Cafe.Domain.Events;
 using Cafe.Infrastructure.Factories;
 using Cafe.Infrastructure.Observers;
 using Cafe.Ui.Menus;
@@ -12,36 +15,33 @@ using System.Threading.Tasks;
 
 namespace Cafe.Ui
 {
-    public class App
+    public class App(IBeverageFactory beverageFactory,
+                     IOrderService orderService,
+                     IOrderAnalytics analytics)
     {
+        private readonly IBeverageFactory _beverageFactory = beverageFactory;
+        private readonly IOrderService _orderService = orderService;
+        public readonly IOrderAnalytics _analytics = analytics;
+
         public void Run()
         {
-            IBeverageFactory beverageFactory = new BeverageFactory();
-            var publisher = new SimpleOrderEventPublisher();
-            var consoleLogger = new ConsoleOrderLogger();
-            var analytics = new InMemoryOrderAnalytics();
-            var orderService = new OrderService(publisher);
-
-            publisher.Subscribe(consoleLogger);
-            publisher.Subscribe(analytics);
-
             Console.WriteLine("Welcome to Cafe Console!");
 
             bool running = true;
             while (running)
             {
-                var beverage = ChooseBaseMenu.ChooseBase(beverageFactory);
+                var beverage = ChooseBaseMenu.ChooseBase(_beverageFactory);
                 if (beverage == null)
                 {
                     Console.WriteLine("No beverage selected. Exiting.");
                     return;
                 }
-
                 beverage = AddOnsMenu.Add(beverage);
 
                 var pricing = ChoosePricingMenu.ChoosePricing();
+                OrderReceipt receipt = _orderService.FinalizeOrder(beverage, pricing);
 
-                orderService.FinalizeOrder(beverage, pricing);
+                ShowReceipt.Show(receipt);
 
                 Console.WriteLine("Again? 1) New order  0) Exit");
                 var again = Console.ReadLine();
@@ -56,7 +56,7 @@ namespace Cafe.Ui
                 }
             }
 
-            Console.WriteLine("Summary (Analytics): count=" + analytics.OrderCount + " revenue=" + "$" + analytics.Revenue);
+            Console.WriteLine("Summary (Analytics): count=" + _analytics.OrderCount + " revenue=" + "$" + _analytics.Revenue);
             Console.WriteLine("Bye!");
         }
     }

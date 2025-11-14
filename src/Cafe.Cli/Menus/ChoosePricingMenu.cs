@@ -19,10 +19,14 @@ namespace Cafe.Ui.Menus
 
                 var input = Console.ReadLine();
 
-                if (input == "1") return new RegularPricing();
-                if (input == "2") return new HappyHourPricing();
-
-                Console.WriteLine("Invalid input. Try again.");
+                switch (input)
+                {
+                    case "1": return new RegularPricing();
+                    case "2": return new HappyHourPricing();
+                    default:
+                        Console.WriteLine("Invalid input. Try again.");
+                        continue; 
+                }
             }
         }
     }

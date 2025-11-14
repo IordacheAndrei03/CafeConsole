@@ -13,6 +13,7 @@ namespace Cafe.Infrastructure.Observers
         {
             Console.WriteLine(
             $"[LOG] {evt.At:O} Order {evt.OrderId}: {evt.Description} Subtotal:${evt.Subtotal:0.00} Total:${evt.Total:0.00}");
+            Console.WriteLine();
         }
     }
 }

@@ -24,35 +24,34 @@ namespace Cafe.Ui.Menus
 
                 var input = Console.ReadLine();
 
-                if (input == "1")
+                switch (input)
                 {
-                    current = new MilkDecorator(current);
-                }
-                else if (input == "2")
-                {
-                    Console.Write("Flavor (e.g., vanilla): ");
-                    var flavor = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(flavor)) flavor = "vanilla";
-                    current = new SyrupDecorator(current, flavor);
-                }
-                else if (input == "3")
-                {
-                    current = new ExtraShotDecorator(current);
-                }
-                else if (input == "0")
-                {
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input. Try again.");
-                    continue;
+                    case "1":
+                        current = new MilkDecorator(current);
+                        break;
+
+                    case "2":
+                        Console.Write("Flavor (e.g., vanilla): ");
+                        var flavor = Console.ReadLine();
+                        if (string.IsNullOrWhiteSpace(flavor))
+                            flavor = "vanilla";
+                        current = new SyrupDecorator(current, flavor);
+                        break;
+
+                    case "3":
+                        current = new ExtraShotDecorator(current);
+                        break;
+
+                    case "0":
+                        return current;
+
+                    default:
+                        Console.WriteLine("Invalid input. Try again.");
+                        continue;
                 }
 
                 Console.WriteLine("Current: " + current.Describe() + " | Subtotal so far: $" + current.Cost());
             }
-
-            return current;
         }
     }
 }

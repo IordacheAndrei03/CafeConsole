@@ -22,12 +22,16 @@ namespace Cafe.Ui.Menus
 
                 var input = Console.ReadLine();
 
-                if (input == "1") return factory.CreateBeverage("espresso");
-                if (input == "2") return factory.CreateBeverage("tea");
-                if (input == "3") return factory.CreateBeverage("hotchocolate");
-                if (input == "0") return null;
-
-                Console.WriteLine("Invalid input. Try again.");
+                switch (input)
+                {
+                    case "1": return factory.CreateBeverage("espresso");
+                    case "2": return factory.CreateBeverage("tea");
+                    case "3": return factory.CreateBeverage("hotchocolate");
+                    case "0": return null;
+                    default:
+                        Console.WriteLine("Invalid input. Try again.");
+                        continue;
+                }
             }
         }
     }
