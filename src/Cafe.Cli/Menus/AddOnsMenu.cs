@@ -33,9 +33,7 @@ namespace Cafe.Ui.Menus
                     case "2":
                         Console.Write("Flavor (e.g., vanilla): ");
                         var flavor = Console.ReadLine();
-                        if (string.IsNullOrWhiteSpace(flavor))
-                            flavor = "vanilla";
-                        current = new SyrupDecorator(current, flavor);
+                        current = new SyrupDecorator(current, flavor!);
                         break;
 
                     case "3":

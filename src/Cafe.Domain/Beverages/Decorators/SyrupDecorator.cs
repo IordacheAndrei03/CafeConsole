@@ -8,7 +8,7 @@ namespace CafeConsole.Domain.Beverages.Decorators
 {
     public class SyrupDecorator : BeverageDecorator
     {
-        private readonly string _flavor;
+        private string _flavor;
         public override string Name => "Syrup";
 
         public SyrupDecorator(IBeverage beverage, string flavor) : base(beverage)
@@ -18,7 +18,13 @@ namespace CafeConsole.Domain.Beverages.Decorators
 
         public override decimal Cost() => _beverage.Cost() + 0.50m;
 
-        public override string Describe() => _beverage.Describe() + $", {_flavor} Syrup";
-
+        public override string Describe()
+        {
+            if (_flavor == "")
+            {
+                _flavor = "Vanila";
+            }
+            return  _beverage.Describe() + $", {_flavor} Syrup";
+        }
     }
 }

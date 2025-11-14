@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Infrastructure", "src\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Ui", "src\Cafe.Cli\Cafe.Ui.csproj", "{796ACF04-E610-405E-8B35-E61095FE5370}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cafe.Tests", "src\Cafe.Tests\Cafe.Tests.csproj", "{0FCF6E3C-41E5-4DB9-A63A-C41CD702BA86}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{796ACF04-E610-405E-8B35-E61095FE5370}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{796ACF04-E610-405E-8B35-E61095FE5370}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{796ACF04-E610-405E-8B35-E61095FE5370}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FCF6E3C-41E5-4DB9-A63A-C41CD702BA86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FCF6E3C-41E5-4DB9-A63A-C41CD702BA86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FCF6E3C-41E5-4DB9-A63A-C41CD702BA86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FCF6E3C-41E5-4DB9-A63A-C41CD702BA86}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
