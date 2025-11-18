@@ -1,15 +1,10 @@
 ﻿using Cafe.Application.Dtos;
 using Cafe.Application.Factories;
 using Cafe.Application.Interfaces;
+using Cafe.Domain.Enums;
 using Cafe.Domain.Events;
 using Cafe.Domain.Pricing;
 using CafeConsole.Domain.Beverages;
-using CafeConsole.Domain.Beverages.Decorators;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Application.Services
 {
@@ -17,7 +12,7 @@ namespace Cafe.Application.Services
     {
         private readonly IOrderEventPublisher _publisher;
 
-        public OrderService(IOrderEventPublisher publisher)
+        public OrderService(IOrderEventPublisher publisher, IBeverageFactory factory)
         {
             _publisher = publisher;
         }
@@ -40,17 +35,31 @@ namespace Cafe.Application.Services
                 total,
                 pricing.Name);
 
-            var evt = new OrderPlaced
+            var orderEvent = new OrderPlaced
             {
                 OrderId = receipt.OrderId,
                 At = receipt.At,
                 Description = receipt.Description,
                 Subtotal = receipt.Subtotal,
-                Total =receipt.Total
+                Total = receipt.Total
             };
 
-            _publisher.Publish(evt);
+            _publisher.Publish(orderEvent);
             return receipt;
         }
+
+        public IPricingStrategy ApplyPricing(PricingTypes type)
+        {
+            switch (type)
+            {
+                case PricingTypes.regular:
+                    return new RegularPricing();
+                case PricingTypes.happyhour:
+                    return new HappyHourPricing();
+                default:
+                    return null;
+            }
+        }
+
     }
 }

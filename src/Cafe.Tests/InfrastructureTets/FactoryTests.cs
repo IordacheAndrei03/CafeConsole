@@ -1,10 +1,5 @@
-﻿using Cafe.Infrastructure.Factories;
-using CafeConsole.Domain.Beverages.Decorators;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Cafe.Domain.Enums;
+using Cafe.Infrastructure.Factories;
 
 namespace Cafe.Tests.InfrastructureTets
 {
@@ -15,9 +10,9 @@ namespace Cafe.Tests.InfrastructureTets
         {
             var factory = new BeverageFactory();
 
-            var espresso = factory.CreateBeverage("espresso");
-            var tea = factory.CreateBeverage("tea");
-            var hotChocolate = factory.CreateBeverage("hotchocolate");
+            var espresso = factory.CreateBeverage(BeverageType.espresso);
+            var tea = factory.CreateBeverage(BeverageType.tea);
+            var hotChocolate = factory.CreateBeverage(BeverageType.hotchocolate);
 
             Assert.NotNull(espresso);
             Assert.NotNull(tea);

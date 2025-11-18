@@ -1,24 +1,20 @@
 ﻿using Cafe.Application.Factories;
+using Cafe.Domain.Enums;
 using CafeConsole.Domain.Beverages;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Infrastructure.Factories
 {
     public class BeverageFactory : IBeverageFactory
     {
-        public IBeverage CreateBeverage(string beverageType)
+        public IBeverage CreateBeverage(BeverageType beverageType)
         {
-            switch(beverageType.ToLower())
+            switch(beverageType)
             {
-                case "espresso":
+                case BeverageType.espresso:
                     return new Espresso();
-                case "tea":
+                case BeverageType.tea:
                     return new Tea();
-                case "hotchocolate":
+                case BeverageType.hotchocolate:
                     return new HotChocolate();
                 default:
                     throw new ArgumentException($"Beverage type '{beverageType}' is not recognized.");

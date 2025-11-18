@@ -1,9 +1,4 @@
 ﻿using Cafe.Domain.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Application
 {
@@ -16,11 +11,11 @@ namespace Cafe.Application
             _subscribers = new List<IOrderEventSubscriber>();
         }
 
-        public void Publish(OrderPlaced evt)
+        public void Publish(OrderPlaced orderEvent)
         {
-            foreach (var s in _subscribers)
+            foreach (var subscriber in _subscribers)
             {
-                s.On(evt);
+                subscriber.On(orderEvent);
             }
         }
 

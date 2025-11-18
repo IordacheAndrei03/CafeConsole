@@ -1,54 +1,46 @@
-﻿using CafeConsole.Domain.Beverages;
-using CafeConsole.Domain.Beverages.Decorators;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Cafe.Application.Interfaces;
+using Cafe.Application.Services;
+using Cafe.Domain.Enums;
+using CafeConsole.Domain.Beverages;
 
 namespace Cafe.Ui.Menus
 {
     public static class AddOnsMenu
     {
-        public static IBeverage Add(IBeverage baseBeverage)
+        public static IBeverage Add(IBeverage baseBeverage, IAddOnsService service)
         {
             var current = baseBeverage;
 
             while (true)
             {
-                Console.WriteLine("Add-ons:");
-                Console.WriteLine("1) Milk (+$0.40)");
-                Console.WriteLine("2) Syrup (+$0.50)");
-                Console.WriteLine("3) Extra shot (+$0.80)");
-                Console.WriteLine("0) Done");
+                string addOnsMenu = "Add-ons:\n" +
+                                    "1) Milk (+$0.40)\n" +
+                                    "2) Syrup (+$0.50)\n" +
+                                    "3) Extra shot (+$0.80)\n" +
+                                    "0) Done";
+
+                Console.WriteLine(addOnsMenu);
 
                 var input = Console.ReadLine();
+                Enum.TryParse<AddOnsTypes>(input, out var addOnsType);
 
-                switch (input)
+                if (addOnsType is AddOnsTypes.syrup)
                 {
-                    case "1":
-                        current = new MilkDecorator(current);
-                        break;
-
-                    case "2":
-                        Console.Write("Flavor (e.g., vanilla): ");
-                        var flavor = Console.ReadLine();
-                        current = new SyrupDecorator(current, flavor!);
-                        break;
-
-                    case "3":
-                        current = new ExtraShotDecorator(current);
-                        break;
-
-                    case "0":
-                        return current;
-
-                    default:
-                        Console.WriteLine("Invalid input. Try again.");
-                        continue;
+                    Console.Write("Flavor (e.g., vanilla): ");
+                    var flavor = Console.ReadLine();
+                    current = service.AddOns(current, addOnsType, flavor!);
+                    continue;
                 }
-
-                Console.WriteLine("Current: " + current.Describe() + " | Subtotal so far: $" + current.Cost());
+                else if (input == "0")
+                {
+                    Console.WriteLine("Current: " + current.Describe() + " | Subtotal so far: $" + current.Cost());
+                    return current;
+                }
+                else
+                {
+                    current = service.AddOns(current, addOnsType);
+                    continue;
+                }
             }
         }
     }

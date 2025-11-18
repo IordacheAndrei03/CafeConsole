@@ -1,32 +1,32 @@
-﻿using Cafe.Domain.Pricing;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Cafe.Application.Interfaces;
+using Cafe.Domain.Enums;
+using Cafe.Domain.Pricing;
 
 namespace Cafe.Ui.Menus
 {
     public static class ChoosePricingMenu
     {
-        public static IPricingStrategy ChoosePricing()
+        public static IPricingStrategy ChoosePricing(IOrderService service)
         {
             while (true)
             {
-                Console.WriteLine("Pricing policy:");
-                Console.WriteLine("1) Regular");
-                Console.WriteLine("2) Happy Hour (20% off)");
+                string choosePricingText = " Choose pricing policy:\n" +
+                                           "1) Regular\n" +
+                                           "2) Happy Hour (20% off)\n";
+
+                Console.WriteLine(choosePricingText);
 
                 var input = Console.ReadLine();
+                Enum.TryParse<PricingTypes>(input, out var pricingType);
 
-                switch (input)
+                var pricing = service.ApplyPricing(pricingType);
+                if (pricing == null)
                 {
-                    case "1": return new RegularPricing();
-                    case "2": return new HappyHourPricing();
-                    default:
-                        Console.WriteLine("Invalid input. Try again.");
-                        continue; 
+                    Console.WriteLine("Invalid pricing option. Please try again.\n");
+                    continue;
                 }
+
+                return pricing;
             }
         }
     }

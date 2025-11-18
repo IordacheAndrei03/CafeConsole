@@ -1,37 +1,28 @@
 ﻿using Cafe.Application.Factories;
+using Cafe.Application.Interfaces;
+using Cafe.Domain.Enums;
 using CafeConsole.Domain.Beverages;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Ui.Menus
 {
     public static class ChooseBaseMenu
     {
-        public static IBeverage ChooseBase(IBeverageFactory factory)
+        public static IBeverage ChooseBase(ICreateBaseBeverageService service)
         {
             while (true)
             {
-                Console.WriteLine("Choose base:");
-                Console.WriteLine("1) Espresso ($2.50)");
-                Console.WriteLine("2) Tea ($2.00)");
-                Console.WriteLine("3) Hot Chocolate ($3.00)");
-                Console.WriteLine("0) Exit");
+                string chooseBaseText = " Choose base:\n" +
+                                           "1) Espresso ($2.50)\n" +
+                                           "2) Tea ($2.00)\n" +
+                                           "3) Hot Chocolate ($3.00)\n" +
+                                           "0) Exit";
+
+                Console.WriteLine(chooseBaseText);
 
                 var input = Console.ReadLine();
+                Enum.TryParse<BeverageType>(input, out var beverageType);
 
-                switch (input)
-                {
-                    case "1": return factory.CreateBeverage("espresso");
-                    case "2": return factory.CreateBeverage("tea");
-                    case "3": return factory.CreateBeverage("hotchocolate");
-                    case "0": return null;
-                    default:
-                        Console.WriteLine("Invalid input. Try again.");
-                        continue;
-                }
+                return service.ChooseBase(beverageType);
             }
         }
     }

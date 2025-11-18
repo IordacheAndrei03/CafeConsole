@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace CafeConsole.Domain.Beverages.Decorators
 {
     public class SyrupDecorator : BeverageDecorator
@@ -20,9 +15,9 @@ namespace CafeConsole.Domain.Beverages.Decorators
 
         public override string Describe()
         {
-            if (_flavor == "")
+            if (string.IsNullOrEmpty(_flavor))
             {
-                _flavor = "Vanila";
+                _flavor = "Vanilla";
             }
             return  _beverage.Describe() + $", {_flavor} Syrup";
         }

@@ -2,13 +2,9 @@
 using Cafe.Application.Services;
 using Cafe.Domain.Events;
 using Cafe.Domain.Pricing;
+using Cafe.Infrastructure.Factories;
 using CafeConsole.Domain.Beverages;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Tests.ApplicationTests
 {
@@ -17,12 +13,13 @@ namespace Cafe.Tests.ApplicationTests
         [Fact]
         public void Publish_Notifies_All_Subscribers()
         {
+            var factory = new BeverageFactory();
             var publisher = new SimpleOrderEventPublisher();
             var sub1 = new Mock<IOrderEventSubscriber>();
             var sub2 = new Mock<IOrderEventSubscriber>();
             publisher.Subscribe(sub1.Object);
             publisher.Subscribe(sub2.Object);
-            var service = new OrderService(publisher);
+            var service = new OrderService(publisher, factory);
             var beverage = new Espresso();
             var pricing = new RegularPricing();
 

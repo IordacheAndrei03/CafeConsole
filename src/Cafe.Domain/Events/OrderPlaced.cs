@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace Cafe.Domain.Events
 {
-    public class OrderPlaced
+    public sealed record OrderPlaced
     {
         public Guid OrderId { get; set; }
         public DateTimeOffset At { get; set; }

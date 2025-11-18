@@ -1,14 +1,10 @@
 ﻿using Cafe.Application.Services;
 using Cafe.Domain.Events;
 using Cafe.Domain.Pricing;
+using Cafe.Infrastructure.Factories;
 using CafeConsole.Domain.Beverages;
 using CafeConsole.Domain.Beverages.Decorators;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cafe.Tests.ApplicationTests.ServicesTests
 {
@@ -17,8 +13,9 @@ namespace Cafe.Tests.ApplicationTests.ServicesTests
         [Fact]
         public void FinalizeOrder_WhenBeverageIsNull_ThrowsArgumentNullException()
         {
+            var factory = new BeverageFactory();
             var publisher = new Mock<IOrderEventPublisher>();
-            var service = new OrderService(publisher.Object);
+            var service = new OrderService(publisher.Object, factory);
             IPricingStrategy pricing = new RegularPricing();
 
             Assert.Throws<ArgumentNullException>(() => service.FinalizeOrder(null!, pricing));
@@ -27,8 +24,9 @@ namespace Cafe.Tests.ApplicationTests.ServicesTests
         [Fact]
         public void FinalizeOrder_WhenPricingIsNull_ThrowsArgumentNullException()
         {
+            var factory = new BeverageFactory();
             var publisher = new Mock<IOrderEventPublisher>();
-            var service = new OrderService(publisher.Object);
+            var service = new OrderService(publisher.Object, factory);
             var beverage = new Espresso();
 
             Assert.Throws<ArgumentNullException>(() => service.FinalizeOrder(beverage, null!));
@@ -37,10 +35,11 @@ namespace Cafe.Tests.ApplicationTests.ServicesTests
         [Fact]
         public void FinalizeOrder_Regular_ReturnsSubtotalAndTotalEqual()
         {
+            var factory = new BeverageFactory();
             var publisher = new Mock<IOrderEventPublisher>();
-            var service = new OrderService(publisher.Object);
+            var service = new OrderService(publisher.Object, factory);
             var beverage = new Espresso();
-            var pricing = new RegularPricing(); 
+            var pricing = new RegularPricing();
 
             var receipt = service.FinalizeOrder(beverage, pricing);
 
@@ -51,12 +50,13 @@ namespace Cafe.Tests.ApplicationTests.ServicesTests
         [Fact]
         public void FinalizeOrder_HappyHour_20_Percent_Off()
         {
+            var factory = new BeverageFactory();
             var publisher = new Mock<IOrderEventPublisher>();
-            var service = new OrderService(publisher.Object);
-            IBeverage beverage = new Tea();          
-            beverage = new MilkDecorator(beverage);  
-            beverage = new ExtraShotDecorator(beverage); 
-            var pricing = new HappyHourPricing();    
+            var service = new OrderService(publisher.Object, factory);
+            IBeverage beverage = new Tea();
+            beverage = new MilkDecorator(beverage);
+            beverage = new ExtraShotDecorator(beverage);
+            var pricing = new HappyHourPricing();
 
             var receipt = service.FinalizeOrder(beverage, pricing);
 

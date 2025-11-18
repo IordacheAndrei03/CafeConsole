@@ -1,6 +1,5 @@
 using CafeConsole.Domain.Beverages;
 using CafeConsole.Domain.Beverages.Decorators;
-using Xunit;
 
 namespace Cafe.Tests.DomainTests
 {
